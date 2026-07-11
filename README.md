@@ -1,18 +1,18 @@
-# ECDSAFail Open Research Notes
+# ECDSAFail Open Autoresearch Notes
 
-This repository collects notes, harness setups, agentic scaffolds, prompts, scripts, methodologies, and lessons learned from contributors to the ECDSAFail challenge leaderboard.
+This repository collects notes, autoresearch harness setups, agentic scaffolds, prompts, scripts, methodologies, and lessons learned from contributors to the ECDSAFail challenge leaderboard.
 
 The goal is to make it easy for contributors to share their research workflows in a structured way, so the key techniques can be summarized and highlighted in the Open Research section of the Shor autoresearch paper.
 
 ## How To Contribute
 
 1. Fork this repository.
-2. Create a folder at the repository root using your leaderboard name.
+2. Create a folder under `autoresearch-harness/` using your leaderboard name.
 
    Example:
 
    ```text
-   your-leaderboard-name/
+   autoresearch-harness/your-leaderboard-name/
    ```
 
 3. Put your notes, harness setup, scaffold, prompts, scripts, configs, and any relevant documentation inside that folder.
@@ -105,7 +105,7 @@ Mention anything intentionally omitted, such as private credentials, hostnames, 
 
 Useful contributions include:
 
-- harness setup
+- autoresearch harness setup
 - agentic scaffold
 - prompts and prompt templates
 - scripts and automation
