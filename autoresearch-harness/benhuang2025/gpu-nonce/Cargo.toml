@@ -1,0 +1,19 @@
+[package]
+name = "gpu-nonce"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "gpu-nonce"
+path = "src/main.rs"
+
+[dependencies]
+# cudarc is only needed for the GPU hunt binaries (gpu-nonce, verify_dual).
+# The CPU analyzers under src/bin/ build without a GPU.
+cudarc = { version = "0.19.7", default-features = false, features = ["cuda-12080", "driver", "nvrtc", "dynamic-loading"] }
+quantum_ecc = { path = "../.." }
+alloy-primitives = "1.5"
+sha3 = "0.10"
+
+[profile.release]
+opt-level = 3

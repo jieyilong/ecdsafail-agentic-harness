@@ -1,0 +1,26 @@
+{
+  "skill_name": "ecdsafail-peak-reduction",
+  "evals": [
+    {
+      "id": 0,
+      "name": "profile-binder-first",
+      "prompt": "I want to drop the peak qubit count of my ecdsafail point-add circuit by 1 to beat the frontier. How do I find what to cut?",
+      "expected_output": "Should MEASURE first: TRACE_PEAK=1 build_circuit to read peak_phase/peak_log (and build before eval_circuit since eval ignores env). Should recognize that on a mature base the peak is a MULTI-binder floor, so a single-phase cut drops nothing -> must co-descend ALL co-binders (or remove/share a persistent qubit). Only then free a provably-dead ancilla + recompute (value-exact), and verify eval_circuit shows qubits=N-1 and 0/0/0 plus TRACE_PEAK floor moved down.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "prove-dead-not-looks-idle",
+      "prompt": "There is an ancilla in my adder that looks idle across the wide tail of the ripple. Can I free it there and recompute it later to drop the peak?",
+      "expected_output": "Should require PROVING the ancilla is dead across that window via def-use liveness (last read before the window, next def after; e.g. its control index < tail start), not merely that it 'looks' idle. Then: free before the wide region (slot reused -> peak -1), reacquire + re-derive after with CX-only / self-uncomputing gates (aim ~0 net Toffoli), keep arithmetic byte-identical, gate behind an env flag default OFF, verify 0/0/0 and that TRACE_PEAK shows the floor dropped. If it cannot be proven dead, do NOT free it (data corruption / new hard inputs).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "single-vs-multi-binder",
+      "prompt": "I lowered SQUARE_ROW_MAX_SEG to shrink the square phase but my peak qubit count did not move at all. Why?",
+      "expected_output": "Should explain the peak is a MULTI-binder floor: several phases are tied at the same high-water N, so lowering only the square binder leaves the others at N and the global peak is unchanged. Should say to TRACE_PEAK to enumerate ALL co-binders and co-descend every one below the target (e.g. push apply via APPLY_CHUNKED_F_BLOCKS, GCD transients, etc.) before the global peak drops 1-for-1. A single-phase cut only helps once that phase is the sole binder.",
+      "files": []
+    }
+  ]
+}

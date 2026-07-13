@@ -1,0 +1,26 @@
+{
+  "skill_name": "ecdsafail-toffoli-reduction",
+  "evals": [
+    {
+      "id": 0,
+      "name": "profile-first-not-guess",
+      "prompt": "My ecdsafail point-add circuit is scored qubits × average-executed Toffoli. The qubit peak is pinned where I want it, so I only want to cut the average executed Toffoli without raising the peak. Where do I start?",
+      "expected_output": "Should say MEASURE first, not guess: build_circuit then eval_circuit (note eval_circuit reads a pre-built ops.bin and ignores env, so build first; read avg-EXECUTED not emitted Toffoli), then run the op-loop region breakdown (missed_fold_v2.rs) to find which region the CCX concentrate in (GCD/square/apply/fold), and only THEN pick a value-exact lever targeting that hot region (measured-uncompute/venting, exact-adder swap, phase-conditioned replay, fused fold-control). Should distinguish emitted vs average-executed Toffoli.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "constprop-more-folds-certification-gap",
+      "prompt": "The frontier circuit already has a constant-propagation pass that folds CCX gates. I want to find MORE Toffolis to cut, value-exact. I noticed some CCX have a control qubit that is 0 on every one of my 9024 test shots — can I just fold those to a CX / drop them?",
+      "expected_output": "Should WARN: empirical constancy over a shot sample does NOT prove constancy over all inputs (a rarely-firing control passes the sample, yet folding it adds hard inputs -> breaks value-exactness -> over-cliff / nonce unhuntable). Should note the sampling-based missed_fold analyzer is DEAD for exactly this (its collapse curve never plateaus). Should instead recommend PROVABLE value-exact routes: run constprop deeper to fixpoint (CONSTPROP_MAX_ITERS), the single_ccx_fanout repeat-until-converged loop, static def-use/algebraic proofs, or constprop's own CONSTPROP_VERIFY self-check.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "huntability-beats-idea-size",
+      "prompt": "I found a truncation that cuts ~10M Toffoli but it adds a lot of classical mismatches. Versus a measured-uncompute that is value-exact but only saves ~200k Toffoli. Which should I ship for the ecdsafail benchmark?",
+      "expected_output": "Should choose the value-exact ~200k one. The bottleneck is huntability (lambda_cand / nonce-search feasibility), NOT idea size: the big truncation is over-cliff (lambda_cand >> baseline -> winner nonce effectively unhuntable -> 0 score), while the value-exact change keeps lambda_cand = baseline -> fastest to hunt. 'Small but huntable' beats 'big but unhuntable'. Must Step-0 MEASURE lambda_cand (confirm sub-cliff) before hunting, not just screen score-negative.",
+      "files": []
+    }
+  ]
+}
