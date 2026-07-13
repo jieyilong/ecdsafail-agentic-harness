@@ -1,0 +1,32 @@
+# --- Build artifacts -------------------------------------------------
+# Rust
+**/target/
+target/
+# Compiled circuit / large binary data
+*.bin
+ops.bin*
+# CUDA / native object files
+*.o
+*.obj
+*.so
+*.dylib
+*.a
+
+# --- Logs / scratch --------------------------------------------------
+*.log
+*.tmp
+
+# --- LaTeX build intermediates ---------------------------------------
+*.aux
+*.out
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# --- OS / editor -----------------------------------------------------
+.DS_Store
+*.swp
+*.swo
